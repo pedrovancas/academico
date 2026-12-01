@@ -2,20 +2,31 @@
 
 import { usePathname } from "next/navigation";
 
-// Coluna principal do site. A home usa uma largura maior (cabeçalho, imagem e
-// cartões se alinham pelas bordas); as demais páginas mantêm a coluna estreita
-// de leitura.
-export default function Shell({ children }: { children: React.ReactNode }) {
-  const wide = usePathname() === "/";
+// A home e a Biografia ocupam a tela inteira e trazem a própria navegação. As
+// demais páginas mantêm a coluna estreita, com cabeçalho, rodapé e degradê.
+const TELA_INTEIRA = ["/", "/biografia"];
+
+export default function Shell({
+  header,
+  footer,
+  backdrop,
+  children,
+}: {
+  header: React.ReactNode;
+  footer: React.ReactNode;
+  backdrop: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  if (TELA_INTEIRA.includes(usePathname())) return <main>{children}</main>;
 
   return (
-    <div
-      className={
-        "container mx-auto min-h-screen flex flex-col px-4 py-5 " +
-        (wide ? "max-w-6xl" : "max-w-3xl")
-      }
-    >
-      {children}
+    <div className="container mx-auto min-h-screen flex flex-col px-4 py-5 max-w-3xl">
+      <div className="flex-1">
+        {header}
+        {children}
+      </div>
+      {footer}
+      {backdrop}
     </div>
   );
 }

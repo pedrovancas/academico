@@ -66,19 +66,20 @@ export default function RootLayout({ children }: ChildrenProps) {
           enableSystem
           disableTransitionOnChange
         >
-          <Shell>
-            <div className="flex-1">
-              <Header />
-              {children}
-            </div>
-            <Footer />
-            <Image
-              className="absolute left-0 md:left-1/2 top-0 -z-10 -translate-x-1/2 lg:scale-100 object-cover w-full"
-              src={gradientImg}
-              role="presentation"
-              alt="Gradient background"
-              priority
-            />
+          <Shell
+            header={<Header />}
+            footer={<Footer />}
+            backdrop={
+              <Image
+                className="absolute left-0 md:left-1/2 top-0 -z-10 -translate-x-1/2 lg:scale-100 object-cover w-full"
+                src={gradientImg}
+                role="presentation"
+                alt="Gradient background"
+                priority
+              />
+            }
+          >
+            {children}
           </Shell>
           <Toaster />
         </ThemeProvider>

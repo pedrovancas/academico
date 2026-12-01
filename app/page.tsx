@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Biografia from "@/components/Biografia";
-import GridCards from "@/components/GridCards";
+import HomePaisagem from "@/components/home/HomePaisagem";
 
 export const metadata: Metadata = {
   alternates: {
@@ -10,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <section className="md:mt-8 lg:mt-10 pt-8 pb-16">
+    <>
       {/* Dados estruturados (schema.org/Person) — ajuda o Google (e outros
           buscadores) a entender que esta é a página pessoal de um
           pesquisador, e a ligar o site aos seus perfis acadêmicos
@@ -44,23 +43,7 @@ export default function Home() {
         }}
       />
 
-      <div className="mt-6">
-        <Biografia />
-      </div>
-
-      <GridCards />
-
-      {/* Seção da Citação Atualizada */}
-      <blockquote className="mt-12 w-full p-4 border-l-4 border-zinc-300 dark:border-zinc-700">
-        <p className="text-lg italic text-zinc-600 dark:text-zinc-400">
-          “Um acontecimento vivido é finito, ou pelo menos encerrado na esfera
-          do vivido, ao passo que o acontecimento lembrado é sem limites, porque
-          é apenas uma chave para tudo que veio antes e depois.”
-        </p>
-        <footer className="mt-2 text-sm text-right text-zinc-500 dark:text-zinc-500">
-          — Walter Benjamin
-        </footer>
-      </blockquote>
-    </section>
+      <HomePaisagem />
+    </>
   );
 }

@@ -12,9 +12,9 @@ type navItems = {
 
 const navItems: navItems = [
   { name: "Sobre", href: "/" },
-  { name: "Projetos", href: "/projetos" },
-  { name: "Produção acadêmica", href: "/publicacoes" },
-  { name: "Historiae", href: "/projetos/historiae" },
+  { name: "Projetos", href: "/biografia#pesquisa" },
+  { name: "Produção acadêmica", href: "/biografia#producao" },
+  { name: "Historiae", href: "/biografia#historiae" },
 ];
 
 const NavBar = () => {

@@ -5,10 +5,7 @@ export default async function sitemap() {
   // sitemap do que o Google) podem demorar muito para descobri-la.
   const routes = [
     { path: "", priority: 1.0, changeFrequency: "monthly" as const },
-    { path: "/projetos", priority: 0.8, changeFrequency: "monthly" as const },
-    { path: "/projetos/historiae", priority: 0.7, changeFrequency: "monthly" as const },
-    { path: "/publicacoes", priority: 0.8, changeFrequency: "monthly" as const },
-    { path: "/docs", priority: 0.5, changeFrequency: "yearly" as const },
+    { path: "/biografia", priority: 0.8, changeFrequency: "monthly" as const },
   ];
 
   return routes.map(({ path, priority, changeFrequency }) => ({
