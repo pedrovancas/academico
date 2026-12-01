@@ -11,6 +11,8 @@ type Item = {
 
 export const contato = {
   email: "pedro.cas@usp.br",
+  // Nome como deve aparecer em referências.
+  citacao: "CASTRO, Pedro Vinícius de",
   perfis: [
     { rotulo: "Lattes", href: "https://lattes.cnpq.br/1970471858793746" },
     { rotulo: "ORCID", href: "https://orcid.org/0009-0000-4556-3753" },
@@ -28,6 +30,7 @@ export const conteudo: Record<
     universidade: Item;
     museu: Item;
     local: string;
+    comoCitar: string;
     colunas: {
       titulo: string;
       // Fica guardada aqui, sem aparecer. Apague a linha para trazê-la de volta.
@@ -54,6 +57,7 @@ export const conteudo: Record<
       href: "https://museudoipiranga.org.br/",
     },
     local: "São Paulo, Brasil",
+    comoCitar: "Como citar",
     colunas: [
       {
         titulo: "Trabalhos selecionados",
@@ -165,6 +169,7 @@ export const conteudo: Record<
       href: "https://museudoipiranga.org.br/",
     },
     local: "São Paulo, Brazil",
+    comoCitar: "Cite as",
     colunas: [
       {
         titulo: "Selected work",

@@ -2,7 +2,7 @@
 
 import { garamond } from "@/lib/fonts";
 import gravura from "@/public/images/home-gravura.webp";
-import { Landmark, Mail, MapPin } from "lucide-react";
+import { Landmark, Mail, MapPin, Quote } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -103,6 +103,12 @@ function Cabecalho({ idioma, ativa }: { idioma: Idioma; ativa: boolean }) {
           <li className="flex gap-3">
             <MapPin aria-hidden="true" className={icone} />
             {texto.local}
+          </li>
+          <li className="flex gap-3">
+            <Quote aria-hidden="true" className={icone} />
+            <span>
+              {texto.comoCitar}: <span lang="pt-BR">{contato.citacao}</span>
+            </span>
           </li>
         </ul>
         <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2">

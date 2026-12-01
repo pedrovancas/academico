@@ -1,9 +1,9 @@
-import { conteudo } from "@/components/home/conteudo";
 import { garamond } from "@/lib/fonts";
 import Sumario from "./Sumario";
 import {
   type Entrada,
   L,
+  biografia,
   divulgacao,
   grupos,
   pesquisa,
@@ -191,9 +191,7 @@ export default function PaginaBiografia() {
         <Secao id="biografia">
           {/* Mesma grade das demais seções, sem coluna de data. */}
           <div className={`${trecho} ${emFocoDaSecao} ${grade} py-6`}>
-            <p className={`${corpo} md:col-start-2`}>
-              {conteudo.pt.apresentacao}
-            </p>
+            <p className={`${corpo} md:col-start-2`}>{biografia}</p>
           </div>
         </Secao>
 

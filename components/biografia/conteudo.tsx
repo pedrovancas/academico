@@ -14,6 +14,11 @@ export type Entrada = {
   texto: React.ReactNode;
 };
 
+// Texto de abertura. É próprio desta página: o da home fica em
+// components/home/conteudo.ts.
+export const biografia =
+  "Mestrando em História Social pela Universidade de São Paulo (PPGHS-FFLCH/USP), vinculado ao Museu Paulista e ao Grupo de Pesquisa Espaço Doméstico, Corpo e Materialidades (GEMA/FAU-USP e MP-USP), sob orientação da Profa. Dra. Vânia Carneiro de Carvalho e coorientação do Prof. Dr. Richard Gonçalves André Shimada. Pesquisa a história do Japão moderno pela cultura material, com atenção à circulação de pessoas, objetos e repertórios entre o Japão e outras regiões. Sua dissertação estuda o complexo doméstico-industrial da família Kojima, ceramistas imigrantes japoneses estabelecidos em Mauá (SP), e investiga as relações entre espaço doméstico, produção cerâmica e enraizamento da comunidade nikkei no estado de São Paulo, com base na análise da cultura material e na história oral. Graduado em História pela mesma universidade, realizou Iniciação Científica sobre a recepção do Egito antigo na cultura visual japonesa contemporânea (orient. Profa. Dra. Thaís Rocha da Silva), com apresentações em eventos nacionais e internacionais, tema a que dá continuidade em artigos sobre a mediação da egiptologia europeia nas imagens japonesas do Egito. Tem experiência em trabalho de acervo e catalogação de coleções museológicas no Museu Paulista da USP (coleções Kojima e Zappi) e atuou como assistente editorial da Revista África (CEA-USP). Em divulgação científica, atuou na edição audiovisual do projeto internacional Being Egyptian (Egypt Exploration Society), dedicado ao espaço doméstico no Egito antigo, experiência que, somada à formação junto a uma especialista em casas egípcias, o aproximou dos estudos do espaço doméstico, eixo de sua pesquisa atual. Atuou também na produção do podcast Historiae.";
+
 export const pesquisa: Entrada[] = [
   {
     id: "matriz-meiji",
@@ -345,15 +350,16 @@ export const grupos: Entrada[] = [
     texto: (
       <>
         O Grupo de Pesquisa Espaço Doméstico, Corpo e Materialidades (GEMA),
-        coordenado pela Profa. Dra. Vânia Carneiro de Carvalho junto ao Museu
-        Paulista da Universidade de São Paulo (Museu do Ipiranga), tem o
-        objetivo de aprofundar discussões teórico-metodológicas ligadas às
-        relações entre o ambiente das casas, o corpo e os artefatos com a
-        construção e as transformações da sociedade brasileira dos séculos XIX e
-        XX. A partir do entendimento de que as materialidades têm capacidade
-        agenciadora no mundo social, o grupo busca compreender as trajetórias
-        biográficas dos objetos de decoração, de moda e de trabalho doméstico,
-        em suas interações com questões de gênero e práticas cotidianas.
+        coordenado pela Profa. Dra. Vânia Carneiro de Carvalho junto à Faculdade
+        de Arquitetura e Urbanismo (FAU-USP) e ao Museu Paulista da Universidade
+        de São Paulo (Museu do Ipiranga), tem o objetivo de aprofundar
+        discussões teórico-metodológicas ligadas às relações entre o ambiente
+        das casas, o corpo e os artefatos com a construção e as transformações
+        da sociedade brasileira dos séculos XIX e XX. A partir do entendimento
+        de que as materialidades têm capacidade agenciadora no mundo social, o
+        grupo busca compreender as trajetórias biográficas dos objetos de
+        decoração, de moda e de trabalho doméstico, em suas interações com
+        questões de gênero e práticas cotidianas.
       </>
     ),
   },
