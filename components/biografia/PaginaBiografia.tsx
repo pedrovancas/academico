@@ -1,5 +1,9 @@
+import { AZUL, CREME } from "@/components/home/cores";
 import { garamond } from "@/lib/fonts";
-import Sumario from "./Sumario";
+import gravura from "@/public/images/biografia-gravura.webp";
+import Image from "next/image";
+import Link from "next/link";
+import Destaque from "./Destaque";
 import {
   type Entrada,
   L,
@@ -15,57 +19,39 @@ import { SECOES } from "./secoes";
 
 type IdSecao = (typeof SECOES)[number][0];
 
-// Papel claro com granulado fino.
-const GRAO_CLARO =
-  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E\")";
+// Grade de quatro colunas, como na home: o texto ocupa a metade direita.
+const grade = "lg:grid lg:grid-cols-4 lg:gap-x-8";
+const container = "mx-auto w-full max-w-[78rem] px-6 sm:px-10";
 
-// Trecho aberto a partir de um link: fundo azulado e contorno.
-const trecho = "-mx-4 rounded-2xl px-4 transition-colors duration-500";
+// Rótulos em versalete, mais claros que o texto.
+const rotulo =
+  "text-[0.78rem] uppercase !tracking-[0.14em] text-[#0d3886]/75 !font-normal";
+const corpo = "text-[1.1rem] leading-[1.65]";
+const foco =
+  "rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current";
+const link = `${foco} underline-offset-4 decoration-1 hover:underline`;
+
+// Trecho aberto a partir de um link da home: fundo azulado e contorno.
+const trecho = "-mx-4 rounded-xl px-4 transition-colors duration-500";
 const emFoco =
-  "data-[foco=true]:bg-[#2447b8]/[0.07] data-[foco=true]:ring-1 data-[foco=true]:ring-[#2447b8]/30";
-// A mesma coisa quando o alvo é a seção inteira (biografia).
-const emFocoDaSecao =
-  "group-data-[foco=true]:bg-[#2447b8]/[0.07] group-data-[foco=true]:ring-1 group-data-[foco=true]:ring-[#2447b8]/30";
-const recuo = "scroll-mt-28 lg:scroll-mt-24";
-// Coluna dos anos, justa à data mais longa, e o texto no resto da largura.
-const grade = "md:grid md:grid-cols-[6.75rem_minmax(0,1fr)] md:gap-4";
-// Corpo do texto na serifada da home.
-const corpo = `${garamond.className} text-[1.2rem] leading-[1.7]`;
-// Datas e linha de situação.
-const miudo = `${garamond.className} text-[1.05rem] leading-relaxed text-black/75`;
+  "data-[foco=true]:bg-[#0d3886]/[0.06] data-[foco=true]:ring-1 data-[foco=true]:ring-[#0d3886]/25";
+const recuo = "scroll-mt-8";
 
-// Mancha azul difusa. O degradê já é macio e dispensa o filtro de desfoque,
-// pesado em elementos deste tamanho.
-const AZUL_DIFUSO =
-  "radial-gradient(closest-side, rgba(36, 71, 184, 0.72), rgba(36, 71, 184, 0.42) 45%, rgba(36, 71, 184, 0.13) 75%, transparent)";
-
-// Uma posição por mancha: descem pela página, alternando os lados.
-const MANCHAS = [
-  "-top-[16rem] -right-[20rem] sm:-top-[26rem] sm:-right-[28rem]",
-  "top-[17%] -left-[20rem] sm:-left-[34rem]",
-  "top-[34%] -right-[20rem] sm:-right-[30rem]",
-  "top-[51%] -left-[20rem] sm:-left-[34rem]",
-  "top-[68%] -right-[20rem] sm:-right-[30rem]",
-  "top-[85%] -left-[20rem] sm:-left-[34rem]",
-];
-
-// A camada recorta o que sobra, para as manchas não alongarem a página.
-// Em telas menores o texto avança sobre o azul, que por isso fica mais leve.
-function Manchas() {
+function Navegacao({ className = "" }: { className?: string }) {
   return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden"
-    >
-      {MANCHAS.map((posicao, i) => (
-        <div
-          key={posicao}
-          className={`brilho absolute h-[40rem] w-[40rem] rounded-full opacity-70 sm:h-[72rem] sm:w-[72rem] sm:opacity-80 min-[1400px]:opacity-100 ${posicao}`}
-          // Cada uma começa num ponto diferente do movimento.
-          style={{ background: AZUL_DIFUSO, animationDelay: `${i * -5}s` }}
-        />
-      ))}
-    </div>
+    <nav aria-label="Seções" className={className}>
+      <ul
+        className={`${rotulo} flex flex-wrap gap-x-5 gap-y-1 !text-[#0d3886] lg:block lg:space-y-1`}
+      >
+        {SECOES.map(([id, nome]) => (
+          <li key={id}>
+            <a href={`#${id}`} className={link}>
+              {nome}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }
 
@@ -76,20 +62,15 @@ function Secao({
   id: IdSecao;
   children: React.ReactNode;
 }) {
-  const posicao = SECOES.findIndex(([secao]) => secao === id);
-  // A primeira seção abre a página: leva o h1 e dispensa o respiro maior.
-  const Cabeca = posicao === 0 ? "h1" : "h2";
+  const nome = SECOES.find(([secao]) => secao === id)?.[1];
 
   return (
-    <section
-      id={id}
-      className={`group relative ${posicao === 0 ? "pt-14 sm:pt-20" : "pt-24"} ${recuo}`}
-    >
-      <div className="mb-8 border-b border-[#1f1f1f]">
-        <Cabeca className="pb-4 text-[3rem] !font-medium leading-none !tracking-normal sm:text-[3.5rem]">
-          {SECOES[posicao][1]}
-        </Cabeca>
-      </div>
+    <section id={id} className={`${grade} ${recuo} mt-28`}>
+      <h2
+        className={`${rotulo} relative pb-3 !text-[#0d3886] after:absolute after:bottom-0 after:left-0 after:h-px after:w-8 after:bg-current lg:col-span-3 lg:col-start-2`}
+      >
+        {nome}
+      </h2>
       {children}
     </section>
   );
@@ -105,7 +86,7 @@ function Subsecao({
   return (
     <h3
       id={id}
-      className={`${trecho} ${emFoco} ${recuo} py-2 text-[2.15rem] !font-medium leading-tight !tracking-normal`}
+      className={`${trecho} ${emFoco} ${recuo} mt-14 py-1 text-[1.6rem] !font-normal leading-tight !tracking-normal lg:col-span-2 lg:col-start-3`}
     >
       {children}
     </h3>
@@ -129,36 +110,34 @@ function Trecho({
   return (
     <article
       id={entrada.id}
-      className={`${trecho} ${emFoco} ${recuo} ${grade} ${compacto ? "py-5" : "py-10"}`}
+      className={`${trecho} ${emFoco} ${recuo} lg:col-span-3 lg:col-start-2 lg:grid lg:grid-cols-3 lg:gap-x-8 ${compacto ? "py-5" : "py-9"}`}
     >
-      <div className={`${miudo} mb-3 md:mb-0 md:pt-1`}>
+      <div className={`${rotulo} mb-2 lg:mb-0 lg:pt-1.5`}>
         {entrada.periodo}
         {entrada.logo && (
           // Logos pequenos e estáticos: não precisam do otimizador de imagens.
           <img
             src={entrada.logo}
             alt=""
-            className="mt-4 hidden h-10 w-auto mix-blend-multiply grayscale md:block"
+            className="mt-4 hidden h-10 w-auto opacity-80 mix-blend-multiply grayscale lg:block"
           />
         )}
       </div>
-      <div>
+      <div className="lg:col-span-2">
         {entrada.titulo && (
-          <Cabeca
-            className={`leading-snug !font-medium !tracking-normal ${emSubsecao ? "text-[1.5rem] sm:text-[1.65rem]" : "text-[1.7rem] sm:text-[1.95rem]"}`}
-          >
+          <Cabeca className="text-[1.35rem] !font-medium leading-snug !tracking-normal">
             {entrada.titulo}
           </Cabeca>
         )}
         {entrada.etiquetas && entrada.etiquetas.length > 0 && (
-          <p className={`${miudo} ${entrada.titulo ? "mt-3" : "mb-2"}`}>
+          <p
+            className={`italic text-[#0d3886]/80 ${entrada.titulo ? "mt-1.5" : "mb-1.5"}`}
+          >
             {entrada.etiquetas.join(" · ")}
           </p>
         )}
         {entrada.campos && (
-          <dl
-            className={`${garamond.className} mt-4 space-y-1 border-l border-black/20 pl-4 text-[1.1rem] leading-relaxed`}
-          >
+          <dl className="mt-4 space-y-1 border-l border-[#0d3886]/25 pl-4 leading-relaxed">
             {entrada.campos.map((campo) => (
               <div key={campo.rotulo}>
                 <dt className="inline font-semibold">{campo.rotulo}: </dt>
@@ -168,7 +147,7 @@ function Trecho({
           </dl>
         )}
         <div
-          className={`${corpo} [&_strong]:font-semibold ${entrada.titulo ? "mt-4" : ""}`}
+          className={`${corpo} [&_strong]:font-semibold ${entrada.titulo || entrada.campos ? "mt-4" : ""}`}
         >
           {entrada.texto}
         </div>
@@ -181,104 +160,131 @@ function Trecho({
 export default function PaginaBiografia() {
   return (
     <div
-      className={`${garamond.className} relative min-h-[100svh] overflow-x-clip text-[#1f1f1f]`}
-      style={{ backgroundColor: "#f7f7f5", backgroundImage: GRAO_CLARO }}
+      id="topo"
+      className={`${garamond.className} min-h-[100svh] overflow-x-clip text-base`}
+      style={{ backgroundColor: CREME, color: AZUL }}
     >
-      <Manchas />
-      <Sumario />
+      <Destaque />
 
-      <div className="relative mx-auto w-full max-w-5xl px-6 pb-24 sm:px-10">
-        <Secao id="biografia">
-          {/* Mesma grade das demais seções, sem coluna de data. */}
-          <div className={`${trecho} ${emFocoDaSecao} ${grade} py-6`}>
-            <p className={`${corpo} md:col-start-2`}>{biografia}</p>
+      <header className={`${container} ${grade} pt-8`}>
+        <Link href="/" className={`${link} text-[1.15rem] italic`}>
+          <span aria-hidden="true">← </span>Início
+        </Link>
+        <Navegacao className="mt-4 lg:col-start-3 lg:mt-0" />
+      </header>
+
+      <div className={`${container} pb-8`}>
+        {/* Abertura: a gravura à esquerda e o texto na metade direita. */}
+        <section
+          id="biografia"
+          className={`${grade} ${recuo} group mt-14 items-start lg:mt-20`}
+        >
+          <figure className="mb-10 lg:col-span-2 lg:mb-0 lg:pr-6">
+            <Image
+              src={gravura}
+              alt="Detalhe de uma gravura de 1871: mulher que lê sentada ao lado de um globo, com uma pirâmide ao fundo"
+              priority
+              sizes="(max-width: 1023px) 90vw, 38rem"
+              className="mx-auto w-full max-w-md lg:max-w-none"
+            />
+          </figure>
+          <div
+            className={`${trecho} group-data-[foco=true]:bg-[#0d3886]/[0.06] group-data-[foco=true]:ring-1 group-data-[foco=true]:ring-[#0d3886]/25 py-2 lg:col-span-2`}
+          >
+            <h1 className="text-[1.75rem] !font-normal leading-tight !tracking-normal">
+              Biografia
+            </h1>
+            <p className={`${corpo} mt-6`}>{biografia}</p>
           </div>
-        </Secao>
+        </section>
 
         <Secao id="pesquisa">
-          <div className="divide-y divide-black/15">
-            {pesquisa.map((entrada) => (
-              <Trecho key={entrada.id} entrada={entrada} />
-            ))}
-          </div>
+          {pesquisa.map((entrada) => (
+            <Trecho key={entrada.id} entrada={entrada} />
+          ))}
         </Secao>
 
         <Secao id="producao">
-          <div className="space-y-16">
-            <div>
-              <Subsecao id="publicacoes">Publicações</Subsecao>
-              {publicacoes.map((grupo) => (
-                <div key={grupo.subtitulo} className="mt-6">
-                  <h4
-                    className={`${garamond.className} border-b border-black/15 pb-2 text-base uppercase !font-medium !tracking-[0.12em]`}
-                  >
-                    {grupo.subtitulo}
-                  </h4>
-                  <div className="divide-y divide-black/10">
-                    {grupo.itens.map((entrada) => (
-                      <Trecho key={entrada.id} entrada={entrada} compacto />
-                    ))}
-                  </div>
-                </div>
+          <Subsecao id="publicacoes">Publicações</Subsecao>
+          {publicacoes.map((grupo) => (
+            <div key={grupo.subtitulo} className="contents">
+              <h4
+                className={`${rotulo} mt-6 border-b border-[#0d3886]/20 pb-2 lg:col-span-2 lg:col-start-3`}
+              >
+                {grupo.subtitulo}
+              </h4>
+              {grupo.itens.map((entrada) => (
+                <Trecho key={entrada.id} entrada={entrada} compacto />
               ))}
             </div>
-            <div>
-              <Subsecao id="divulgacao">
-                Divulgação científica &amp; História Pública
-              </Subsecao>
-              <div className="mt-4 divide-y divide-black/10 border-t border-black/15">
-                {divulgacao.map((entrada) => (
-                  <Trecho key={entrada.id} entrada={entrada} emSubsecao>
-                    {entrada.id === "historiae" && (
-                      <div className="mt-6 space-y-3">
-                        {podcast.episodios.map((src, i) => (
-                          <iframe
-                            key={src}
-                            src={src}
-                            title={`Historiae no Spotify, episódio ${i + 1}`}
-                            width="100%"
-                            height="152"
-                            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                            loading="lazy"
-                            className="rounded-xl"
-                          />
-                        ))}
-                        <p className="text-[1.05rem]">
-                          <a
-                            href={podcast.programa}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={L}
-                          >
-                            Ver todos no Spotify
-                          </a>
-                        </p>
-                      </div>
-                    )}
-                  </Trecho>
-                ))}
-              </div>
-            </div>
-            <div>
-              <Subsecao id="producao-tecnica">Produção técnica</Subsecao>
-              <div className="mt-4 divide-y divide-black/10 border-t border-black/15">
-                {producaoTecnica.map((entrada, i) => (
-                  // biome-ignore lint/suspicious/noArrayIndexKey: ordem estável
-                  <Trecho key={i} entrada={entrada} compacto />
-                ))}
-              </div>
-            </div>
-          </div>
+          ))}
+
+          <Subsecao id="divulgacao">
+            Divulgação científica &amp; História Pública
+          </Subsecao>
+          {divulgacao.map((entrada) => (
+            <Trecho key={entrada.id} entrada={entrada} emSubsecao>
+              {entrada.id === "historiae" && (
+                <div className="mt-6 space-y-3">
+                  {podcast.episodios.map((src, i) => (
+                    <iframe
+                      key={src}
+                      src={src}
+                      title={`Historiae no Spotify, episódio ${i + 1}`}
+                      width="100%"
+                      height="152"
+                      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                      loading="lazy"
+                      className="rounded-xl"
+                    />
+                  ))}
+                  <p>
+                    <a
+                      href={podcast.programa}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={L}
+                    >
+                      Ver todos no Spotify
+                    </a>
+                  </p>
+                </div>
+              )}
+            </Trecho>
+          ))}
+
+          <Subsecao id="producao-tecnica">Produção técnica</Subsecao>
+          {producaoTecnica.map((entrada, i) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: ordem estável
+            <Trecho key={i} entrada={entrada} compacto />
+          ))}
         </Secao>
 
         <Secao id="grupos">
-          <div className="divide-y divide-black/15">
-            {grupos.map((entrada) => (
-              <Trecho key={entrada.id} entrada={entrada} />
-            ))}
-          </div>
+          {grupos.map((entrada) => (
+            <Trecho key={entrada.id} entrada={entrada} />
+          ))}
         </Secao>
       </div>
+
+      {/* Rodapé como o da referência: volta ao topo e repete o índice. */}
+      <footer className={`${container} ${grade} mt-24 pb-14 pt-10`}>
+        <a
+          href="#topo"
+          aria-label="Voltar ao topo"
+          className={`${link} text-lg`}
+        >
+          ↑
+        </a>
+        <Navegacao className="mt-6 lg:col-start-3 lg:mt-0" />
+        <ul className={`${rotulo} mt-4 space-y-1 !text-[#0d3886] lg:mt-0`}>
+          <li>
+            <Link href="/" className={link}>
+              Página inicial
+            </Link>
+          </li>
+        </ul>
+      </footer>
     </div>
   );
 }
