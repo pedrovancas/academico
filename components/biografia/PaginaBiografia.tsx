@@ -174,29 +174,33 @@ export default function PaginaBiografia() {
       </header>
 
       <div className={`${container} pb-8`}>
-        {/* Abertura: gravura grande à direita, com o texto avançando sobre ela.
-            No computador, os dois ocupam a mesma célula da grade; a gravura
-            some aos poucos para a esquerda, onde o texto passa por cima. */}
+        {/* Abertura: a gravura à esquerda e, sobre a parte direita dela, uma
+            folha translúcida com o texto. A folha desfoca o que passa por
+            baixo e fica levemente inclinada; o texto, não. */}
         <section
           id="biografia"
           className={`${recuo} group mt-10 lg:mt-12 lg:grid lg:items-center`}
         >
-          <figure className="relative -mx-6 sm:-mx-10 lg:col-start-1 lg:row-start-1 lg:mx-0 lg:-mr-10 lg:w-[66%] lg:justify-self-end">
+          <figure className="relative -mx-6 sm:-mx-10 lg:col-start-1 lg:row-start-1 lg:mx-0 lg:-ml-8 lg:w-[72%]">
             <Image
               src={gravura}
               alt="Detalhe de uma gravura de 1871: mulher que lê sentada ao lado de um globo, com uma pirâmide ao fundo"
               priority
               sizes="(max-width: 1023px) 100vw, 52rem"
-              className="w-full lg:[-webkit-mask-image:linear-gradient(to_right,transparent_2%,black_42%)] lg:[mask-image:linear-gradient(to_right,transparent_2%,black_42%)]"
+              className="w-full"
             />
           </figure>
-          <div
-            className={`${trecho} relative z-10 -mt-10 py-2 group-data-[foco=true]:bg-[#0d3886]/[0.06] group-data-[foco=true]:ring-1 group-data-[foco=true]:ring-[#0d3886]/25 lg:col-start-1 lg:row-start-1 lg:mt-0 lg:w-[50%]`}
-          >
-            <h1 className="text-[1.75rem] !font-normal leading-tight !tracking-normal">
-              Biografia
-            </h1>
-            <p className={`${corpo} mt-6`}>{biografia}</p>
+          <div className="relative z-10 -mt-24 sm:-mt-40 lg:col-start-1 lg:row-start-1 lg:mt-0 lg:w-[51%] lg:justify-self-end">
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 rounded-sm bg-[#e9dfc6]/55 shadow-[0_1px_30px_rgba(13,56,134,0.08)] ring-1 ring-[#0d3886]/10 backdrop-blur-[7px] transition-colors duration-500 group-data-[foco=true]:bg-[#e9e4d8]/70 group-data-[foco=true]:ring-[#0d3886]/30 lg:-rotate-[1.6deg]"
+            />
+            <div className="relative px-6 py-8 sm:px-9 sm:py-10">
+              <h1 className="text-[2.6rem] !font-normal leading-none !tracking-normal sm:text-[3rem]">
+                Biografia
+              </h1>
+              <p className={`${corpo} mt-7`}>{biografia}</p>
+            </div>
           </div>
         </section>
 
