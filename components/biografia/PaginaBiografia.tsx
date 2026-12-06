@@ -174,22 +174,24 @@ export default function PaginaBiografia() {
       </header>
 
       <div className={`${container} pb-8`}>
-        {/* Abertura: a gravura à esquerda e o texto na metade direita. */}
+        {/* Abertura: gravura grande à direita, com o texto avançando sobre ela.
+            No computador, os dois ocupam a mesma célula da grade; a gravura
+            some aos poucos para a esquerda, onde o texto passa por cima. */}
         <section
           id="biografia"
-          className={`${grade} ${recuo} group mt-14 items-start lg:mt-20`}
+          className={`${recuo} group mt-10 lg:mt-12 lg:grid lg:items-center`}
         >
-          <figure className="mb-10 lg:col-span-2 lg:mb-0 lg:pr-6">
+          <figure className="relative -mx-6 sm:-mx-10 lg:col-start-1 lg:row-start-1 lg:mx-0 lg:-mr-10 lg:w-[66%] lg:justify-self-end">
             <Image
               src={gravura}
               alt="Detalhe de uma gravura de 1871: mulher que lê sentada ao lado de um globo, com uma pirâmide ao fundo"
               priority
-              sizes="(max-width: 1023px) 90vw, 38rem"
-              className="mx-auto w-full max-w-md lg:max-w-none"
+              sizes="(max-width: 1023px) 100vw, 52rem"
+              className="w-full lg:[-webkit-mask-image:linear-gradient(to_right,transparent_2%,black_42%)] lg:[mask-image:linear-gradient(to_right,transparent_2%,black_42%)]"
             />
           </figure>
           <div
-            className={`${trecho} group-data-[foco=true]:bg-[#0d3886]/[0.06] group-data-[foco=true]:ring-1 group-data-[foco=true]:ring-[#0d3886]/25 py-2 lg:col-span-2`}
+            className={`${trecho} relative z-10 -mt-10 py-2 group-data-[foco=true]:bg-[#0d3886]/[0.06] group-data-[foco=true]:ring-1 group-data-[foco=true]:ring-[#0d3886]/25 lg:col-start-1 lg:row-start-1 lg:mt-0 lg:w-[50%]`}
           >
             <h1 className="text-[1.75rem] !font-normal leading-tight !tracking-normal">
               Biografia
