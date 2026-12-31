@@ -210,7 +210,7 @@ export const pesquisa: Entrada[] = [
 
 export const publicacoes: { subtitulo: string; itens: Entrada[] }[] = [
   {
-    subtitulo: "No prelo",
+    subtitulo: "Publicados",
     itens: [
       {
         id: "trabalho-final-fantasy-tactics",
@@ -224,11 +224,24 @@ export const publicacoes: { subtitulo: string; itens: Entrada[] }[] = [
               neomedievalismo japonês, agência material e capitalismo tardio em
               Final Fantasy Tactics.
             </strong>{" "}
-            Neomedieval. Madri: Universidad Rey Juan Carlos. (previsão: dez.
-            2026)
+            Neomedieval, Madri, n. 6, p. 161-205, 2026. DOI:{" "}
+            <a
+              href="https://doi.org/10.33732/nmv.6.219"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={L}
+            >
+              10.33732/nmv.6.219
+            </a>
+            .
           </>
         ),
       },
+    ],
+  },
+  {
+    subtitulo: "No prelo",
+    itens: [
       {
         id: "trabalho-vinland-saga",
         periodo: "2026",

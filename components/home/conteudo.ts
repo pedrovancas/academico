@@ -69,7 +69,7 @@ export const conteudo: Record<
               {
                 rotulo:
                   "“A vontade de resistir está em suas mãos”: neomedievalismo japonês, agência material e capitalismo tardio em Final Fantasy Tactics",
-                detalhe: "Artigo · Neomedieval · no prelo",
+                detalhe: "Artigo · Neomedieval · 2026",
                 href: "/biografia#trabalho-final-fantasy-tactics",
               },
               {
@@ -182,7 +182,7 @@ export const conteudo: Record<
                 rotulo:
                   "“A vontade de resistir está em suas mãos”: neomedievalismo japonês, agência material e capitalismo tardio em Final Fantasy Tactics",
                 lang: "pt-BR",
-                detalhe: "Article · Neomedieval · forthcoming",
+                detalhe: "Article · Neomedieval · 2026",
                 href: "/biografia#trabalho-final-fantasy-tactics",
               },
               {
